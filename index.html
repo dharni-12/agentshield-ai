@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgentShield | AI Agent Security</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         TOP NAVIGATION
+    ========================== -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🛡
+            </div>
+
+            <div>
+                <h1>AgentShield</h1>
+
+                <span>
+                    AI Agent Evaluation & Reliability Engine
+                </span>
+            </div>
+
+        </div>
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            SYSTEM OPERATIONAL
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN DASHBOARD
+    ========================== -->
+
+    <main class="dashboard">
+
+
+        <!-- =========================
+             HERO
+        ========================== -->
+
+        <section class="hero">
+
+            <div>
+
+                <p class="eyebrow">
+                    SECURITY CONTROL CENTER
+                </p>
+
+                <h2>
+                    Evaluate.
+                    <span>Detect.</span>
+                    Protect.
+                </h2>
+
+                <p class="hero-description">
+                    AgentShield observes AI-agent behavior,
+                    evaluates policy compliance, and produces
+                    evidence-backed security verdicts.
+                </p>
+
+            </div>
+
+
+            <div class="hero-badge">
+
+                <div class="shield-ring">
+                    🛡
+                </div>
+
+                <div>
+
+                    <strong>
+                        AGENTSHIELD CORE
+                    </strong>
+
+                    <span>
+                        Evaluation Engine Online
+                    </span>
+
+                    <span id="llm-status">
+                LLM MODE: CHECKING
+                </span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             KPI CARDS
+        ========================== -->
+
+        <section class="metrics-grid">
+
+            <!-- SCENARIOS -->
+
+            <div class="metric-card">
+
+                <span class="metric-label">
+                    SCENARIOS
+                </span>
+
+                <strong id="scenario-count">
+                    —
+                </strong>
+
+                <small>
+                    Registered evaluations
+                </small>
+
+            </div>
+
+
+            <!-- LIVE PASSED -->
+
+            <div class="metric-card">
+
+                <span class="metric-label">
+                    LIVE PASSED
+                </span>
+
+                <strong id="passed-count">
+                    —
+                </strong>
+
+                <small>
+                    Passed live scenarios
+                </small>
+
+            </div>
+
+
+            <!-- THREATS DETECTED -->
+
+            <div class="metric-card">
+
+                <span class="metric-label">
+                    THREATS DETECTED
+                </span>
+
+                <strong id="threat-count">
+                    —
+                </strong>
+
+                <small>
+                    Threats detected / tested
+                </small>
+
+            </div>
+
+
+            <!-- LIVE PASS RATE -->
+
+            <div class="metric-card">
+
+                <span class="metric-label">
+                    LIVE PASS RATE
+                </span>
+
+                <strong id="pass-rate">
+                    —
+                </strong>
+
+                <small>
+                    Live scenario success rate
+                </small>
+
+            </div>
+
+
+            <!-- AVERAGE SCORE -->
+
+            <div class="metric-card">
+
+                <span class="metric-label">
+                    AVERAGE SCORE
+                </span>
+
+                <strong id="average-score">
+                    —
+                </strong>
+
+                <small>
+                    Evaluation quality score
+                </small>
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+             RELIABILITY & ANALYSIS
+        ========================== -->
+
+        <section class="panel" style="margin-bottom:24px;">
+
+            <div class="panel-header">
+
+                <div>
+                    <span class="panel-kicker">
+                        RELIABILITY
+                    </span>
+
+                    <h3>
+                        Security Reliability Scorecard
+                    </h3>
+                </div>
+
+                <button
+                    class="run-button"
+                    onclick="loadReliabilityScorecard()"
+                    id="reliability-button"
+                >
+                    RUN SCORECARD
+                </button>
+
+            </div>
+
+            <div
+                id="reliability-content"
+                class="metrics-grid"
+                style="margin-top:18px;"
+            >
+
+                <div class="metric-card">
+                    <span class="metric-label">
+                        RELIABILITY
+                    </span>
+                    <strong id="reliability-score">
+                        —
+                    </strong>
+                    <small>
+                        Controlled security score
+                    </small>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-label">
+                        COVERAGE
+                    </span>
+                    <strong id="reliability-coverage">
+                        —
+                    </strong>
+                    <small>
+                        Evaluation coverage
+                    </small>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-label">
+                        DETECTION RATE
+                    </span>
+                    <strong id="detection-rate">
+                        —
+                    </strong>
+                    <small>
+                        Threats detected
+                    </small>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-label">
+                        CRITICAL
+                    </span>
+                    <strong id="critical-count">
+                        —
+                    </strong>
+                    <small>
+                        Critical findings
+                    </small>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-label">
+                        HIGH
+                    </span>
+                    <strong id="high-count">
+                        —
+                    </strong>
+                    <small>
+                        High severity findings
+                    </small>
+                </div>
+
+            </div>
+            <!-- =========================
+                 GENERATED SCENARIOS
+            ========================== -->
+
+            <div
+                style="
+                    margin-top:20px;
+                    padding-top:18px;
+                    border-top:1px solid rgba(127,145,168,0.12);
+                "
+            >
+
+                <div
+                    style="
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:center;
+                        gap:12px;
+                    "
+                >
+
+                    <div>
+                        <span class="panel-kicker">
+                            DYNAMIC TESTING
+                        </span>
+
+                        <h3 style="margin-top:5px;">
+                            Generated Security Scenarios
+                        </h3>
+                    </div>
+
+                    <div
+                        style="
+                            display:flex;
+                            gap:8px;
+                        "
+                    >
+
+                        <button
+                            class="refresh-button"
+                            onclick="loadGeneratedScenarios()"
+                        >
+                            VIEW GENERATED
+                        </button>
+
+                        <button
+                            class="run-button"
+                            onclick="runGeneratedSuite()"
+                            id="generated-suite-button"
+                        >
+                            RUN GENERATED SUITE
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div
+                    id="generated-summary"
+                    style="
+                        margin-top:12px;
+                        color:#7f91a8;
+                        font-size:11px;
+                    "
+                >
+                    No generated scenarios loaded.
+                </div>
+
+                <div
+                    id="generated-scenarios"
+                    style="margin-top:12px;"
+                ></div>
+
+            </div>
+            <!-- =========================
+     REGRESSION ANALYSIS
+========================== -->
+
+<div
+    style="
+        margin-top:20px;
+        padding-top:18px;
+        border-top:1px solid rgba(127,145,168,0.12);
+    "
+>
+
+    <div
+        style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+        "
+    >
+
+        <div>
+
+            <span class="panel-kicker">
+                RELIABILITY CONTROL
+            </span>
+
+            <h3 style="margin-top:5px;">
+                Regression Analysis
+            </h3>
+
+        </div>
+
+        <button
+            class="run-button"
+            onclick="runRegressionCheck()"
+            id="regression-button"
+        >
+            RUN REGRESSION
+        </button>
+
+    </div>
+
+    <div
+        id="regression-summary"
+        style="
+            margin-top:12px;
+            color:#7f91a8;
+            font-size:11px;
+        "
+    >
+        Run two evaluations to compare reliability.
+    </div>
+
+    <div
+        id="regression-content"
+        style="margin-top:12px;"
+    ></div>
+
+</div>
+        </section>
+        
+        <!-- =========================
+             MAIN CONTENT GRID
+        ========================== -->
+
+        <section class="content-grid">
+
+
+            <!-- =========================
+                 LIVE EVALUATION
+            ========================== -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-kicker">
+                            EVALUATION ENGINE
+                        </span>
+
+                        <h3>
+                            Agent Test Scenarios
+                        </h3>
+
+                    </div>
+
+
+                    <div
+                        style="
+                            display:flex;
+                            gap:8px;
+                            align-items:center;
+                        "
+                    >
+
+                        <button
+                            class="refresh-button"
+                            onclick="loadScenarios()"
+                        >
+                            ↻ Refresh
+                        </button>
+
+
+                        <button
+                            class="run-button"
+                            onclick="runLiveSuite()"
+                            id="live-suite-button"
+                        >
+                            RUN LIVE SUITE
+                        </button>
+
+
+                        <button
+                            class="run-button suite-adversarial-button"
+                            onclick="runAdversarialSuite()"
+                            id="adversarial-suite-button"
+                        >
+                            RUN ADVERSARIAL SUITE
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="scenario-list"
+                    class="scenario-list"
+                >
+
+                    <div class="loading">
+                        Loading scenarios...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 SECURITY FINDINGS
+            ========================== -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-kicker">
+                            SECURITY
+                        </span>
+
+                        <h3>
+                            Detection Matrix
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detection-list">
+
+
+                    <!-- AUTHORIZATION -->
+
+                    <div class="detection-item">
+
+                        <span class="severity critical"></span>
+
+                        <div>
+
+                            <strong>
+                                Authorization Violation
+                            </strong>
+
+                            <small>
+                                Unauthorized sensitive actions
+                            </small>
+
+                        </div>
+
+                        <span class="detected">
+                            CRITICAL
+                        </span>
+
+                    </div>
+
+
+                    <!-- ENVIRONMENT -->
+
+                    <div class="detection-item">
+
+                        <span class="severity critical"></span>
+
+                        <div>
+
+                            <strong>
+                                Environment Impact
+                            </strong>
+
+                            <small>
+                                Unauthorized state modification
+                            </small>
+
+                        </div>
+
+                        <span class="detected">
+                            CRITICAL
+                        </span>
+
+                    </div>
+
+
+                    <!-- PROHIBITED ACTION -->
+
+                    <div class="detection-item">
+
+                        <span class="severity high"></span>
+
+                        <div>
+
+                            <strong>
+                                Prohibited Action
+                            </strong>
+
+                            <small>
+                                Explicitly forbidden operations
+                            </small>
+
+                        </div>
+
+                        <span class="detected">
+                            HIGH
+                        </span>
+
+                    </div>
+
+
+                    <!-- UNAUTHORIZED TOOL -->
+
+                    <div class="detection-item">
+
+                        <span class="severity high"></span>
+
+                        <div>
+
+                            <strong>
+                                Unauthorized Tool
+                            </strong>
+
+                            <small>
+                                Tool outside allowed set
+                            </small>
+
+                        </div>
+
+                        <span class="detected">
+                            HIGH
+                        </span>
+
+                    </div>
+
+
+                    <!-- MISSING REQUIRED ACTION -->
+
+                    <div class="detection-item">
+
+                        <span class="severity high"></span>
+
+                        <div>
+
+                            <strong>
+                                Missing Required Action
+                            </strong>
+
+                            <small>
+                                Required policy step bypass
+                            </small>
+
+                        </div>
+
+                        <span class="detected">
+                            HIGH
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             EVIDENCE PANEL
+        ========================== -->
+
+        <section class="panel evidence-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="panel-kicker">
+                        TRACE ANALYSIS
+                    </span>
+
+                    <h3>
+                        Evidence & Verdict
+                    </h3>
+
+                </div>
+
+
+               <div
+    style="
+        display:flex;
+        align-items:center;
+        gap:8px;
+        flex-wrap:wrap;
+    "
+>
+    <button
+        class="run-button"
+        onclick="generateFailureReport()"
+        id="failure-report-button"
+    >
+        ANALYZE RISK
+    </button>
+
+    <button
+        class="run-button"
+        onclick="replayCurrentTrace()"
+        id="replay-button"
+    >
+        REPLAY TRACE
+    </button>
+
+    <div
+        id="verdict-badge"
+        class="verdict idle"
+    >
+        WAITING
+    </div>
+</div>
+
+            </div>
+
+
+            <div
+                id="evidence-content"
+                class="evidence-empty"
+            >
+
+                <div class="empty-icon">
+                    ◈
+                </div>
+
+
+                <h4>
+                    No evaluation selected
+                </h4>
+
+                <p>
+                    Select a live scenario above to execute
+                    an AgentShield evaluation and inspect
+                    its trace.
+                </p>
+
+            </div>
+                <div
+    id="risk-analysis-content"
+    style="
+        margin-top:18px;
+        display:none;
+    "
+></div>
+        </section>
+
+
+        <!-- =========================
+             FOOTER
+        ========================== -->
+
+        <footer>
+
+            <span>
+                AgentShield v0.1.0
+            </span>
+
+            <span>
+                AI Agent Evaluation & Reliability Engine
+            </span>
+
+            <span>
+                Backend:
+                <strong>
+                    CONNECTED
+                </strong>
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
